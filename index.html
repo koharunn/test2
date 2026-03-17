@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>ガチャゲーム</title>
+
+<style>
+body{
+    font-family: sans-serif;
+    text-align:center;
+    background: linear-gradient(135deg,#1e3c72,#2a5298);
+    color:white;
+}
+
+h1{
+    margin-top:40px;
+}
+
+button{
+    padding:15px 30px;
+    font-size:20px;
+    border:none;
+    border-radius:10px;
+    background:gold;
+    cursor:pointer;
+}
+
+button:hover{
+    background:orange;
+}
+
+#result{
+    margin-top:40px;
+    font-size:28px;
+}
+
+.card{
+    margin:20px auto;
+    padding:20px;
+    width:220px;
+    border-radius:12px;
+    background:white;
+    color:black;
+    box-shadow:0 0 20px rgba(0,0,0,0.4);
+}
+
+.star1{border:4px solid gray;}
+.star2{border:4px solid green;}
+.star3{border:4px solid blue;}
+.star4{border:4px solid purple;}
+.star5{border:4px solid gold;animation:shine 1s infinite alternate;}
+
+@keyframes shine{
+    from{box-shadow:0 0 10px gold;}
+    to{box-shadow:0 0 30px gold;}
+}
+
+#animation{
+    font-size:24px;
+    margin-top:20px;
+    height:40px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🎰 ガチャゲーム</h1>
+
+<button onclick="gacha()">ガチャを引く</button>
+
+<div id="animation"></div>
+<div id="result"></div>
+
+<script>
+
+const characters = [
+{name:"スライム", star:1},
+{name:"村人", star:1},
+{name:"剣士", star:2},
+{name:"魔法使い", star:3},
+{name:"ドラゴンナイト", star:4},
+{name:"伝説の勇者", star:5}
+];
+
+function gacha(){
+
+document.getElementById("result").innerHTML="";
+
+let anim=document.getElementById("animation");
+
+let dots=0;
+
+let interval=setInterval(()=>{
+dots=(dots+1)%4;
+anim.innerHTML="ガチャを引いています"+".".repeat(dots);
+},300);
+
+setTimeout(()=>{
+
+clearInterval(interval);
+anim.innerHTML="";
+
+let r=Math.random();
+
+let result;
+
+if(r<0.40) result=characters[0];
+else if(r<0.70) result=characters[2];
+else if(r<0.90) result=characters[3];
+else if(r<0.98) result=characters[4];
+else result=characters[5];
+
+let stars="★".repeat(result.star);
+
+document.getElementById("result").innerHTML=
+`<div class="card star${result.star}">
+<h2>${result.name}</h2>
+<p>${stars}</p>
+</div>`;
+
+},2000);
+
+}
+
+</script>
+
+</body>
+</html>
